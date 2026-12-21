@@ -16,6 +16,8 @@ LINE = (
 
 
 def main() -> None:
+    # Gate check, kept in the entry itself: 1-140 characters, one line.
+    assert 1 <= len(LINE) <= 140 and "\n" not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
